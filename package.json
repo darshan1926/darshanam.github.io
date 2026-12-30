@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/build-blog-pages.mjs",
     "lint": "eslint .",
+    "projects:sync": "node scripts/sync-projects.mjs",
+    "blogs:sync": "node scripts/sync-blogs.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -26,7 +28,8 @@
     "react-type-animation": "^3.2.0",
     "split-type": "^0.3.4",
     "tailwindcss": "^4.3.5",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
