@@ -357,7 +357,7 @@ function App() {
       <div className="header-status"><span className="status-light" /> PERSONAL RESEARCH INTERFACE <span className="header-divider" /> SYS.01</div>
       <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={18} /> : <Menu size={18} />}</button>
       <nav className={`command-nav${menuOpen ? ' nav-open' : ''}`} aria-label="Primary navigation">
-        {[['lab', 'Lab'], ['capabilities', 'Capabilities'], ['timeline', 'Experience'], ['work', 'Work'], ['security', 'Security'], ['education', 'Education'], ['blogs', 'Journal'], ['connect', 'Connect']].map(([href, label]) => <a key={href} href={`#${href}`} className={activeSection === href ? 'nav-active' : ''} onClick={() => { setActiveSection(href); setMenuOpen(false) }}>{label}</a>)}
+        {[['lab', 'Lab'], ['capabilities', 'Capabilities'], ['timeline', 'Experience'], ['work', 'Work'], ['security', 'Security'], ['education', 'Education'], ['blogs', 'Journal'], ['connect', 'Connect']].map(([href, label]) => <a key={href} href={`#${href}`} className={activeSection === href ? 'nav-active' : ''} aria-current={activeSection === href ? 'location' : undefined} onClick={() => { setActiveSection(href); setMenuOpen(false) }}>{label}</a>)}
       </nav>
       <button className="header-assistant" onClick={openChat}><Sparkles size={14} /> Ask the interface</button>
     </header>
