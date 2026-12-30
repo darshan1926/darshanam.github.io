@@ -146,6 +146,13 @@ function App() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   useEffect(() => {
+    const sectionHash = window.location.hash.slice(1)
+    if (sectionHash && document.getElementById(sectionHash)) {
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+    }
+  }, [])
+
+  useEffect(() => {
     const sections = Array.from(document.querySelectorAll<HTMLElement>('main section[id]'))
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => { if (entry.isIntersecting) setActiveSection(entry.target.id) })
@@ -357,7 +364,17 @@ function App() {
       <div className="header-status"><span className="status-light" /> PERSONAL RESEARCH INTERFACE <span className="header-divider" /> SYS.01</div>
       <button className="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={18} /> : <Menu size={18} />}</button>
       <nav className={`command-nav${menuOpen ? ' nav-open' : ''}`} aria-label="Primary navigation">
-        {[['lab', 'Lab'], ['capabilities', 'Capabilities'], ['timeline', 'Experience'], ['work', 'Work'], ['security', 'Security'], ['education', 'Education'], ['blogs', 'Journal'], ['connect', 'Connect']].map(([href, label]) => <a key={href} href={`#${href}`} className={activeSection === href ? 'nav-active' : ''} aria-current={activeSection === href ? 'location' : undefined} onClick={() => { setActiveSection(href); setMenuOpen(false) }}>{label}</a>)}
+        {[['lab', 'Lab'], ['capabilities', 'Capabilities'], ['timeline', 'Experience'], ['work', 'Work'], ['security', 'Security'], ['education', 'Education'], ['blogs', 'Journal'], ['connect', 'Connect']].map(([href, label]) => <a key={href} href={`#${href}`} className={activeSection === href ? 'nav-active' : ''} aria-current={activeSection === href ? 'location' : undefined} onClick={(event) => {
+          event.preventDefault()
+          const target = document.getElementById(href)
+          setActiveSection(href)
+          setMenuOpen(false)
+          if (window.location.hash) window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`)
+          if (target) {
+            const headerHeight = document.querySelector('.command-header')?.getBoundingClientRect().height ?? 0
+            window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerHeight), behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+          }
+        }}>{label}</a>)}
       </nav>
       <button className="header-assistant" onClick={openChat}><Sparkles size={14} /> Ask the interface</button>
     </header>
